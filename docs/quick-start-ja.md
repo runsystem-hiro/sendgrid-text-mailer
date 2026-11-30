@@ -1,12 +1,10 @@
 # SendGrid Text Mailer クイックスタート
 
-このガイドでは、環境設定済みの `sendgrid-text-mailer` を使って、宛先CSVの準備から本番送信までを行う手順を説明します。
+このガイドでは、宛先 CSV の準備から送信履歴の確認までを説明します。
+すべてのコマンドは PowerShell で `sendgrid-text-mailer` リポジトリのルートから実行してください。
+初回セットアップは [README](../README.md#必要環境とセットアップ) を参照してください。
 
-> すべてのコマンドは、`sendgrid-text-mailer` リポジトリのルートで実行してください。
-
----
-
-## 0. 共通設定を確認する
+## 事前準備: 共通設定を確認する
 
 `.env` には、全キャンペーンで共通の API キーと配信履歴DBだけを設定します。
 
@@ -20,19 +18,7 @@ MAILER_DATABASE_PATH=data/sendgrid-text-mailer.sqlite3
 
 ---
 
-## 1. リポジトリのルートを開く
-
-PowerShellで `sendgrid-text-mailer` フォルダを開きます。
-
-現在の場所を確認します。
-
-```powershell
-pwd
-```
-
----
-
-## 2. 宛先CSVを用意する
+## 1. 宛先 CSV を用意する
 
 宛先CSVを `data` フォルダ、またはキャンペーンディレクトリに保存します。`campaign.toml` の
 `recipients_file` は、そのキャンペーンディレクトリからの相対パスです。
@@ -66,7 +52,7 @@ contact@example.net,,,見本株式会社
 
 ---
 
-## 3. キャンペーンを作成する
+## 2. キャンペーンを作成する
 
 メール配信ごとに、固有のキャンペーンIDを指定して作成します。
 
@@ -125,7 +111,7 @@ bypass_global_unsubscribe_management = true
 
 ---
 
-## 4. 件名を編集する
+## 3. 件名を編集する
 
 作成された `subject.txt` を開きます。
 
@@ -143,7 +129,7 @@ campaigns/pc-sale-2026-08/subject.txt
 
 ---
 
-## 5. 本文を編集する
+## 4. 本文を編集する
 
 作成された `body.txt` を開きます。
 
@@ -177,7 +163,7 @@ campaigns/pc-sale-2026-08/body.txt
 
 ---
 
-## 6. 内容を検証する
+## 5. 内容を検証する
 
 ```powershell
 uv run sendgrid-text-mailer validate `
@@ -188,7 +174,7 @@ uv run sendgrid-text-mailer validate `
 
 ---
 
-## 7. プレビューを確認する
+## 6. プレビューを確認する
 
 ```powershell
 uv run sendgrid-text-mailer preview `
@@ -208,7 +194,7 @@ uv run sendgrid-text-mailer preview `
 
 ---
 
-## 8. テスト送信する
+## 7. テスト送信する
 
 自分または確認担当者のメールアドレスへ送信します。
 
@@ -225,7 +211,7 @@ Sender Verification、配信停止グループ、Global Unsubscribes を確認�
 
 ---
 
-## 9. 本番送信する
+## 8. 本番送信する
 
 ```powershell
 uv run sendgrid-text-mailer send `
@@ -246,7 +232,7 @@ uv run sendgrid-text-mailer send `
 
 ---
 
-## 10. 送信履歴を確認する
+## 9. 送信履歴を確認する
 
 ```powershell
 uv run sendgrid-text-mailer history --limit 20
@@ -259,48 +245,6 @@ uv run sendgrid-text-mailer history --limit 20
 同じキャンペーンを再実行した場合、送信済みの宛先は重複送信されません。
 
 ---
-
-# 基本手順
-
-```powershell
-# 1. 宛先CSVを data フォルダへ保存
-
-# 2. キャンペーン作成
-uv run sendgrid-text-mailer campaign create `
-  --campaign-id <キャンペーンID> `
-  --name "<キャンペーン名>" `
-  --recipients-file .\data\<宛先CSV> `
-  --from-email <送信元メールアドレス> `
-  --from-name "<送信者名>" `
-  --reply-to <返信先メールアドレス> `
-  --unsubscribe-group-id <配信停止グループID> `
-  --unsubscribe-url "<配信停止フォームURL>"
-
-# 3. subject.txt と body.txt を編集
-
-# 4. 検証
-uv run sendgrid-text-mailer validate `
-  --campaign .\campaigns\<キャンペーンID>
-
-# 5. プレビュー
-uv run sendgrid-text-mailer preview `
-  --campaign .\campaigns\<キャンペーンID> `
-  --limit 3
-
-# 6. テスト送信
-uv run sendgrid-text-mailer test `
-  --campaign .\campaigns\<キャンペーンID> `
-  --to <確認用メールアドレス> `
-  --confirm TEST
-
-# 7. 本番送信
-uv run sendgrid-text-mailer send `
-  --campaign .\campaigns\<キャンペーンID> `
-  --confirm SEND
-
-# 8. 履歴確認
-uv run sendgrid-text-mailer history --limit 20
-```
 
 ## Git管理について
 

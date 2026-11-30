@@ -2,7 +2,7 @@
 
 SendGrid で、CSV の宛先ごとにパーソナライズした `text/plain` メールを安全に送信する日本語業務メール向け CLI です。
 
-初回の設定から本番送信までの詳細は、[日本語クイックスタート](docs/quick-start-ja.md)を参照してください。
+操作手順は[日本語クイックスタート](docs/quick-start-ja.md)、担当者別の一括作成は[一括作成ガイド](docs/batch-campaigns-ja.md)を参照してください。
 
 ## できること
 
@@ -92,17 +92,6 @@ uv run sendgrid-text-mailer send `
 ```
 
 `campaign.toml` では `from_email`、`from_name`、`reply_to_list`、`unsubscribe_group_id` を必須で指定します。`unsubscribe_url` を設定した場合は、本文内の `{unsubscribe_url}` が置換されます。宛名には `{recipient_block}` を使用できます。設定項目と本文の書式は[クイックスタート](docs/quick-start-ja.md)を参照してください。
-
-### Global Unsubscribes の回避
-
-既定では配信停止グループと Global Unsubscribes の宛先を除外します。グローバルまたは他のメルマガの配信拒否者にも、このキャンペーンだけ送信する場合は `campaign.toml` に明示します。このキャンペーンの配信停止グループに登録された宛先は常に除外されます。
-
-```toml
-# 既定値は false。true は Global Unsubscribes だけを回避する。
-bypass_global_unsubscribe_management = true
-```
-
-`true` でも送信元検証と配信停止リストの取得は実行し、取得に失敗した場合は送信しません。CLI に `Suppressions: GLOBAL UNSUBSCRIBES BYPASS ENABLED (group unsubscribes enforced)` と表示されることを確認してから送信してください。
 
 ### 添付ファイル
 
